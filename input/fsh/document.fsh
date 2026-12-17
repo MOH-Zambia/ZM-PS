@@ -8,12 +8,13 @@ Parent: Bundle
 Id: zm-ps-bundle
 Title: "ZM-PS Bundle"
 Description: "A Zambia Patient Summary document: a Bundle of type document holding the Composition, the Patient and every resource the sections refer to."
+* ^experimental = true
 * obeys zmps-bundle-1
 * identifier 1..1 MS
 * identifier.system 1..1 MS
 * identifier.value 1..1 MS
 * identifier ^short = "Persistent identifier of this summary, assigned by the system that generated it"
-* type = #document (exactly)
+* type = #document
 * timestamp 1..1 MS
 * timestamp ^short = "When the document was assembled"
 * entry 2..* MS
@@ -36,6 +37,7 @@ Parent: Composition
 Id: zm-ps-composition
 Title: "ZM-PS Composition"
 Description: "The table of contents of a Zambia Patient Summary: who it is about, who wrote it, and its sections. Problems, allergies and medicines are required; the other sections are included when the source system holds the data."
+* ^experimental = true
 * identifier MS
 * status MS
 * type = $loinc#60591-5 "Patient summary Document"
@@ -58,7 +60,7 @@ Description: "The table of contents of a Zambia Patient Summary: who it is about
 * event.period MS
 * event ^short = "The period of care the summary covers"
 * section 1..* MS
-* section ^slicing.discriminator.type = #pattern
+* section ^slicing.discriminator.type = #value
 * section ^slicing.discriminator.path = "code"
 * section ^slicing.ordered = false
 * section ^slicing.rules = #open
@@ -90,11 +92,11 @@ Description: "The table of contents of a Zambia Patient Summary: who it is about
 * section[sectionMedications] ^short = "Current and recent medicines (required)"
 * section[sectionMedications].entry only Reference(ZMPSMedicationStatement or ZMPSMedicationRequest)
 
-* insert SectionRules(sectionImmunizations, 11369-6, History of Immunization Narrative)
+* insert SectionRules(sectionImmunizations, 11369-6, History of Immunization note)
 * section[sectionImmunizations] ^short = "Immunisations"
 * section[sectionImmunizations].entry only Reference(ZMPSImmunization)
 
-* insert SectionRules(sectionResults, 30954-2, Relevant diagnostic tests/laboratory data Narrative)
+* insert SectionRules(sectionResults, 30954-2, Relevant diagnostic tests/laboratory data note)
 * section[sectionResults] ^short = "Recent laboratory results, such as viral load and CD4"
 * section[sectionResults].entry only Reference(ZMPSObservationResultLaboratory or ZMPSDiagnosticReport)
 
@@ -106,11 +108,11 @@ Description: "The table of contents of a Zambia Patient Summary: who it is about
 * section[sectionMedicalDevices] ^short = "Implants and devices"
 * section[sectionMedicalDevices].entry only Reference(ZMPSDeviceUsage)
 
-* insert SectionRules(sectionVitalSigns, 8716-3, Vital signs)
+* insert SectionRules(sectionVitalSigns, 8716-3, Vital signs note)
 * section[sectionVitalSigns] ^short = "Recent vital signs"
 * section[sectionVitalSigns].entry only Reference($vitalsigns)
 
-* insert SectionRules(sectionPastIllness, 11348-0, History of Past illness Narrative)
+* insert SectionRules(sectionPastIllness, 11348-0, History of Past illness note)
 * section[sectionPastIllness] ^short = "Resolved problems, such as completed TB treatment"
 * section[sectionPastIllness].entry only Reference(ZMPSCondition)
 
@@ -118,7 +120,7 @@ Description: "The table of contents of a Zambia Patient Summary: who it is about
 * section[sectionPregnancy] ^short = "Current pregnancy status and expected delivery date"
 * section[sectionPregnancy].entry only Reference(ZMPSObservationPregnancyStatus or ZMPSObservationPregnancyEdd)
 
-* insert SectionRules(sectionSocialHistory, 29762-2, Social history Narrative)
+* insert SectionRules(sectionSocialHistory, 29762-2, Social history note)
 * section[sectionSocialHistory] ^short = "Tobacco and alcohol use"
 * section[sectionSocialHistory].entry only Reference(ZMPSObservationTobaccoUse or ZMPSObservationAlcoholUse)
 

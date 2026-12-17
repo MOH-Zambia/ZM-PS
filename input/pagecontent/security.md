@@ -27,4 +27,4 @@ Every exchange carries a correlation identifier (`X-Correlation-ID`) and is writ
 
 ### Test data
 
-Test summaries must use synthetic patients and carry the `v3-ActCode#HTEST` security tag. Never use real or pseudonymised patient records as examples.
+Test summaries must use synthetic patients and carry the `v3-ActReason#HTEST` security tag. Never use real or pseudonymised patient records as examples.

@@ -10,7 +10,7 @@ A creator builds a summary from its own record at the moment the summary is need
 
 ### Retrieving a summary on demand
 
-A server that holds the patient's record supports the FHIR R5 [`Patient/$summary`](https://hl7.org/fhir/R5/patient-operation-summary.html) operation, returning a ZM-PS Bundle:
+A server that holds the patient's record supports the [`Patient/$summary`](OperationDefinition-zm-ps-summary.html) operation, modelled on the IPS `$summary`, and returns a ZM-PS Bundle:
 
 ```
 GET [base]/Patient/123/$summary?profile=http://hapi.moh.gov.zm/fhir/StructureDefinition/zm-ps-bundle
