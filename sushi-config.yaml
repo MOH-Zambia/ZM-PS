@@ -1,0 +1,83 @@
+# Zambia Patient Summary (ZM-PS) implementation guide: SUSHI configuration.
+# https://fshschool.org/docs/sushi/configuration/
+id: zm-ps
+canonical: http://hapi.moh.gov.zm/fhir
+url: http://hapi.moh.gov.zm/fhir/ImplementationGuide/zm-ps
+name: ZMPatientSummary
+title: "Zambia Patient Summary (ZM-PS)"
+description: >-
+  The Zambia Patient Summary is a FHIR R5 document that carries the minimum
+  clinical story a clinician needs when a patient moves between facilities:
+  problems, allergies, medicines, immunisations, results and the reason for
+  referral. It derives from the HL7 International Patient Summary (IPS) and
+  builds on ZM-Core. It implements ZHIP profile 5 (Referral and patient
+  summary) and use case ZHIP-UC-03.
+status: draft
+experimental: true
+version: 0.1.0
+fhirVersion: 5.0.0
+FSHOnly: false
+license: CC0-1.0
+date: 2026-12-17
+copyrightYear: 2026+
+releaseLabel: ci-build
+publisher:
+  name: Ministry of Health - Zambia
+  url: https://www.moh.gov.zm/
+  email: digital.health@moh.gov.zm
+contact:
+  - name: ZHIP Standards and Interoperability Subcommittee
+    telecom:
+      - system: email
+        value: digital.health@moh.gov.zm
+        use: work
+jurisdiction: urn:iso:std:iso:3166#ZM "Zambia"
+
+dependencies:
+  # ZM-Core is not on the FHIR package registry yet. "dev" resolves to the
+  # local build in ~/.fhir/packages/zm-core#dev (made by the ZM-Core IG
+  # Publisher). Pin a released version here once ZM-Core publishes one.
+  zm-core: dev
+  hl7.terminology.r5: 7.1.0
+  hl7.fhir.uv.extensions.r5: 5.2.0
+
+parameters:
+  show-inherited-invariants: false
+  usage-stats-opt-out: true
+  apply-contact: true
+  apply-jurisdiction: true
+  apply-publisher: true
+  apply-version: true
+
+pages:
+  index.md:
+    title: Home
+  background.md:
+    title: Background and scope
+  structure.md:
+    title: Document structure
+  guidance.md:
+    title: Implementation guidance
+  terminology.md:
+    title: Terminology and identifiers
+  security.md:
+    title: Security and privacy
+  ips-mapping.md:
+    title: Relationship to the IPS
+  testing.md:
+    title: Conformance testing
+  changes.md:
+    title: Change log
+
+menu:
+  Home: index.html
+  Guidance:
+    Background and scope: background.html
+    Document structure: structure.html
+    Implementation guidance: guidance.html
+    Terminology and identifiers: terminology.html
+    Security and privacy: security.html
+    Relationship to the IPS: ips-mapping.html
+    Conformance testing: testing.html
+  Artifacts: artifacts.html
+  Change log: changes.html

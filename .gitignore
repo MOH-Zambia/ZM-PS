@@ -1,0 +1,23 @@
+# Log files
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE folders
+.vscode/
+.idea/
+
+# FHIR IG Publisher generated folders and files
+output/
+temp/
+input-cache/
+publisher.jar
+
+# SUSHI generated files
+fsh-generated/
+# IG Publisher working files
+template/
+input-cache/
+*.db
